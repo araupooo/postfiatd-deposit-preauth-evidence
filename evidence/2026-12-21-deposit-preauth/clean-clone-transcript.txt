@@ -1,0 +1,218 @@
+$ git clone <staged pack> && cd evidence/2026-12-21-deposit-preauth
+$ python3 harness/model.py
+HARNESS PASS: all 30 cases passed
+{
+  "cases": [
+    {
+      "actual": "tesSUCCESS:authorized:owner_count=1",
+      "case": "authorize_valid",
+      "expected": "tesSUCCESS:authorized:owner_count=1",
+      "pass": true
+    },
+    {
+      "actual": "tecDUPLICATE",
+      "case": "authorize_duplicate",
+      "expected": "tecDUPLICATE",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:unauthorized:owner_count=0",
+      "case": "unauthorize_valid",
+      "expected": "tesSUCCESS:unauthorized:owner_count=0",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_ENTRY",
+      "case": "unauthorize_nonexistent",
+      "expected": "tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "actual": "temCANNOT_PREAUTH_SELF",
+      "case": "authorize_self",
+      "expected": "temCANNOT_PREAUTH_SELF",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_ENTRY",
+      "case": "unauthorize_self_not_preflight_blocked",
+      "expected": "tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_TARGET",
+      "case": "authorize_missing_target",
+      "expected": "tecNO_TARGET",
+      "pass": true
+    },
+    {
+      "actual": "temINVALID_ACCOUNT_ID",
+      "case": "authorize_zero_account_id",
+      "expected": "temINVALID_ACCOUNT_ID",
+      "pass": true
+    },
+    {
+      "actual": "temMALFORMED",
+      "case": "both_authorize_and_unauthorize",
+      "expected": "temMALFORMED",
+      "pass": true
+    },
+    {
+      "actual": "temMALFORMED",
+      "case": "no_field_present",
+      "expected": "temMALFORMED",
+      "pass": true
+    },
+    {
+      "actual": "temMALFORMED",
+      "case": "account_and_credential_fields_both",
+      "expected": "temMALFORMED",
+      "pass": true
+    },
+    {
+      "actual": "tecINSUFFICIENT_RESERVE",
+      "case": "authorize_insufficient_reserve",
+      "expected": "tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:authorized:owner_count=1",
+      "case": "authorize_exact_reserve_boundary_ok",
+      "expected": "tesSUCCESS:authorized:owner_count=1",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:authorized-creds:owner_count=1",
+      "case": "authorize_credentials_valid",
+      "expected": "tesSUCCESS:authorized-creds:owner_count=1",
+      "pass": true
+    },
+    {
+      "actual": "tecDUPLICATE",
+      "case": "authorize_credentials_duplicate",
+      "expected": "tecDUPLICATE",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_ISSUER",
+      "case": "authorize_credentials_missing_issuer",
+      "expected": "tecNO_ISSUER",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:unauthorized-creds:owner_count=0",
+      "case": "unauthorize_credentials_valid",
+      "expected": "tesSUCCESS:unauthorized-creds:owner_count=0",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_ENTRY",
+      "case": "unauthorize_credentials_nonexistent",
+      "expected": "tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "actual": "amendment-blocked:featureCredentials",
+      "case": "credential_path_amendment_blocked",
+      "expected": "amendment-blocked:featureCredentials",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_PERMISSION",
+      "case": "payment_to_deposit_auth_without_preauth",
+      "expected": "tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_PERMISSION",
+      "case": "iou_payment_to_deposit_auth_without_preauth",
+      "expected": "tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:delivered=20000000",
+      "case": "payment_with_account_preauth",
+      "expected": "tesSUCCESS:delivered=20000000",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_PERMISSION",
+      "case": "payment_after_unauthorize_blocked_again",
+      "expected": "tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:delivered=20000000",
+      "case": "payment_with_credential_preauth",
+      "expected": "tesSUCCESS:delivered=20000000",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_PERMISSION",
+      "case": "payment_with_wrong_credential_blocked",
+      "expected": "tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:delivered=5000000:anti-wedge",
+      "case": "native_anti_wedge_exception",
+      "expected": "tesSUCCESS:delivered=5000000:anti-wedge",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_PERMISSION",
+      "case": "iou_no_anti_wedge_exception",
+      "expected": "tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:delivered=20000000",
+      "case": "self_payment_always_allowed",
+      "expected": "tesSUCCESS:delivered=20000000",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:delivered=20000000",
+      "case": "payment_without_deposit_auth_flag",
+      "expected": "tesSUCCESS:delivered=20000000",
+      "pass": true
+    },
+    {
+      "actual": "fd35c52943feece6faf87c195bcd2694798fe66b7bf8b3542c68f9051e98939f",
+      "case": "preauth_fields_canonical_sha256_full",
+      "expected": "fd35c52943feece6faf87c195bcd2694798fe66b7bf8b3542c68f9051e98939f",
+      "pass": true
+    }
+  ],
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "preauth_fields_canonical_sha256": "fd35c52943feece6faf87c195bcd2694798fe66b7bf8b3542c68f9051e98939f"
+}
+exit:0
+$ bash scripts/verify-upstream-pin.sh
++ git init /tmp/tmp.xWHKzDZDKM && cd /tmp/tmp.xWHKzDZDKM
++ git remote add origin https://github.com/postfiatorg/postfiatd.git
++ git fetch --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
++ git checkout FETCH_HEAD
++ git rev-parse HEAD
+0085a1ff885d6a446369cf73a4430f75af22be55
+PIN VERIFIED: HEAD == 0085a1ff885d6a446369cf73a4430f75af22be55
++ grep -n temCANNOT_PREAUTH_SELF src/xrpld/app/tx/detail/DepositPreauth.cpp
+87:            return temCANNOT_PREAUTH_SELF;
++ grep -n tecDUPLICATE src/xrpld/app/tx/detail/DepositPreauth.cpp
+121:            return tecDUPLICATE;
+147:            return tecDUPLICATE;
++ grep -n tecINSUFFICIENT_RESERVE src/xrpld/app/tx/detail/DepositPreauth.cpp
+178:                return tecINSUFFICIENT_RESERVE;
+229:                return tecINSUFFICIENT_RESERVE;
+UPSTREAM PIN CHECK PASS
+exit:0
+$ sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+CLEAN CLONE PASS (local staged clone; CI repeats from public repo at exact commit)
+--- manifest regenerated after transcript to cover it; CI verifies final manifest from public clean clone ---
